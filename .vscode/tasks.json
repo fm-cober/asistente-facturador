@@ -1,0 +1,33 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Backend - dev server",
+			"type": "shell",
+			"command": "cd backend && npm install && npm run dev",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Frontend - dev server",
+			"type": "shell",
+			"command": "cd frontend/facturas && npm install && npm run dev",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Backend",
+			"type": "shell",
+			"command": "cd backend && npm install && npm run dev",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Frontend",
+			"type": "shell",
+			"command": "cd frontend/facturas && npm install && npm run dev",
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}
