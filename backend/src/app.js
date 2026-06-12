@@ -15,10 +15,10 @@ app.use((req, res, next) => {
 
 app.use(express.json());
 
-app.get("/health", (_, res) => {
+app.get("/asistente-facturador/api/health", (_, res) => {
   res.json({ ok: true, message: "API up" });
 });
 
-app.use("/api/gecros/expedientes", expedientesRoutes);
+app.use("/asistente-facturador/api/gecros/expedientes", expedientesRoutes);
 
 module.exports = app;

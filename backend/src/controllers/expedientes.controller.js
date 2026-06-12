@@ -7,6 +7,9 @@ exports.findProveedores = (req, res) =>
 exports.getTiposExpedientes = (req, res) =>
   respond(service.getTiposExpedientes(), res);
 
+exports.listExpedientesByPrestador = (req, res) =>
+  respond(service.listExpedientesByPrestador(req.query), res);
+
 exports.createExpedienteConProvId = (req, res) =>
   respond(service.createExpedienteConProvId(req.body), res);
 

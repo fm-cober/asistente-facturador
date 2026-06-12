@@ -1,0 +1,4201 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Gecros v3.43",
+    "description": "Gecros API",
+    "contact": {
+      "name": "Macena",
+      "url": "https://gecros.com.ar/",
+      "email": ""
+    },
+    "version": "v3.43"
+  },
+  "paths": {
+    "/api/Afiliados": {
+      "post": {
+        "tags": [
+          "Afiliados"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAfiliadoDTO"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAfiliadoDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAfiliadoDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAfiliadoDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Afiliados"
+        ],
+        "parameters": [
+          {
+            "name": "benNom",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "benApe",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cuil",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "numero",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "docId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "agenteCuenta",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Afiliados/ParametrosGralesBenef": {
+      "get": {
+        "tags": [
+          "Afiliados"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Afiliados/AfiliadoById": {
+      "get": {
+        "tags": [
+          "Afiliados"
+        ],
+        "parameters": [
+          {
+            "name": "benId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Afiliados/SaveFamiliar": {
+      "post": {
+        "tags": [
+          "Afiliados"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAfiliadoDTO"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAfiliadoDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAfiliadoDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAfiliadoDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Afiliados/AfiliadoByCuil/{cuil}": {
+      "get": {
+        "tags": [
+          "Afiliados"
+        ],
+        "parameters": [
+          {
+            "name": "cuil",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/AgentesCuenta": {
+      "post": {
+        "tags": [
+          "AgentesCuenta"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAgenteCuenta"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAgenteCuenta"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAgenteCuenta"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAgenteCuenta"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/AgentesCuenta/Deuda/{nroDoc}": {
+      "get": {
+        "tags": [
+          "AgentesCuenta"
+        ],
+        "parameters": [
+          {
+            "name": "nroDoc",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/AgentesPago/save-proceso-importacion-agentes-pago": {
+      "post": {
+        "tags": [
+          "AgentesPago"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportacionAgentesPagoDTO"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportacionAgentesPagoDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportacionAgentesPagoDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportacionAgentesPagoDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/AgentesPago/get-formato-proceso-importacion-agentes-pago": {
+      "get": {
+        "tags": [
+          "AgentesPago"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/AgentesPago/get-procesos-importacion-agentes-pago": {
+      "get": {
+        "tags": [
+          "AgentesPago"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/AgentesPago/anular-proceso-importacion-agentes-pago/{procId}": {
+      "delete": {
+        "tags": [
+          "AgentesPago"
+        ],
+        "parameters": [
+          {
+            "name": "procId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/AgentesPago/get-proceso-agentes-pago/{procesoId}": {
+      "get": {
+        "tags": [
+          "AgentesPago"
+        ],
+        "parameters": [
+          {
+            "name": "procesoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ArancelesxPlan/lista-por-parametros": {
+      "post": {
+        "tags": [
+          "ArancelesxPlan"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/FiltrosArancelesxPlanDTO"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FiltrosArancelesxPlanDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FiltrosArancelesxPlanDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/FiltrosArancelesxPlanDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Archivo/SaveArchivo": {
+      "post": {
+        "tags": [
+          "Archivo"
+        ],
+        "parameters": [
+          {
+            "name": "mExpId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ContentType": {
+                    "type": "string"
+                  },
+                  "ContentDisposition": {
+                    "type": "string"
+                  },
+                  "Headers": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "Length": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "Name": {
+                    "type": "string"
+                  },
+                  "FileName": {
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "ContentType": {
+                  "style": "form"
+                },
+                "ContentDisposition": {
+                  "style": "form"
+                },
+                "Headers": {
+                  "style": "form"
+                },
+                "Length": {
+                  "style": "form"
+                },
+                "Name": {
+                  "style": "form"
+                },
+                "FileName": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Archivo/save-img": {
+      "post": {
+        "tags": [
+          "Archivo"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "File": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "ArchivoModulo": {
+                    "type": "integer",
+                    "format": "int32"
+                  }
+                }
+              },
+              "encoding": {
+                "File": {
+                  "style": "form"
+                },
+                "ArchivoModulo": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Archivo/get-img/{asId}": {
+      "get": {
+        "tags": [
+          "Archivo"
+        ],
+        "parameters": [
+          {
+            "name": "asId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Archivo/delete-img": {
+      "delete": {
+        "tags": [
+          "Archivo"
+        ],
+        "parameters": [
+          {
+            "name": "asId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Empresas/Empresas": {
+      "post": {
+        "tags": [
+          "Empresas"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveEmpresasDTO"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveEmpresasDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveEmpresasDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveEmpresasDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Expedientes": {
+      "get": {
+        "tags": [
+          "Expedientes"
+        ],
+        "parameters": [
+          {
+            "name": "BenId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "OriId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "ProvId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Expedientes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveExpedienteParamsDTO"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveExpedienteParamsDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveExpedienteParamsDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveExpedienteParamsDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Expedientes/TiposComprobantes": {
+      "get": {
+        "tags": [
+          "Expedientes"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Expedientes/TiposAlicuotas": {
+      "get": {
+        "tags": [
+          "Expedientes"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Expedientes/SaveComprobanteExpediente": {
+      "post": {
+        "tags": [
+          "Expedientes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveCompExpedienteParamsDTO"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveCompExpedienteParamsDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveCompExpedienteParamsDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveCompExpedienteParamsDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Expedientes/ListaComprobantePorExpediente/{id}": {
+      "get": {
+        "tags": [
+          "Expedientes"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Expedientes/GetTiposExpedientes": {
+      "get": {
+        "tags": [
+          "Expedientes"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Expedientes/GetDatosAdicionalesTramites/{idExp}": {
+      "get": {
+        "tags": [
+          "Expedientes"
+        ],
+        "parameters": [
+          {
+            "name": "idExp",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Expedientes/permite-editar-datos-afiliado/{mTipoExpId}": {
+      "get": {
+        "tags": [
+          "Expedientes"
+        ],
+        "parameters": [
+          {
+            "name": "mTipoExpId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Origenes/OrigenesByCuitOrNombre": {
+      "get": {
+        "tags": [
+          "Origenes"
+        ],
+        "parameters": [
+          {
+            "name": "nombre",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cuit",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "codigo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Origenes/OrigenById": {
+      "get": {
+        "tags": [
+          "Origenes"
+        ],
+        "parameters": [
+          {
+            "name": "oriId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Origenes/ConsultaOrigenesByFilters": {
+      "post": {
+        "tags": [
+          "Origenes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsultaOrigenesFiltersDTO"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsultaOrigenesFiltersDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsultaOrigenesFiltersDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsultaOrigenesFiltersDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Origenes/DeleteOrigen/{origenId}": {
+      "delete": {
+        "tags": [
+          "Origenes"
+        ],
+        "parameters": [
+          {
+            "name": "origenId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Origenes/SaveOrigen": {
+      "post": {
+        "tags": [
+          "Origenes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveOrigenDTO"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveOrigenDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveOrigenDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveOrigenDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Origenes/ObtenerCodigoOrigenSinUsoByNro": {
+      "get": {
+        "tags": [
+          "Origenes"
+        ],
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Origenes/createProveedorByAsistenteAndOrigen": {
+      "post": {
+        "tags": [
+          "Origenes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveOrigenDTO"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveOrigenDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveOrigenDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveOrigenDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Origenes/save-proceso-importacion-origenes": {
+      "post": {
+        "tags": [
+          "Origenes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportacionOrigenesDTO"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportacionOrigenesDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportacionOrigenesDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportacionOrigenesDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Origenes/get-formato-proceso-importacion-origenes": {
+      "get": {
+        "tags": [
+          "Origenes"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Origenes/get-procesos-importacion-origenes": {
+      "get": {
+        "tags": [
+          "Origenes"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Origenes/anular-proceso-importacion-origenes/{procId}": {
+      "delete": {
+        "tags": [
+          "Origenes"
+        ],
+        "parameters": [
+          {
+            "name": "procId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Origenes/get-proceso-origenes/{procesoId}": {
+      "get": {
+        "tags": [
+          "Origenes"
+        ],
+        "parameters": [
+          {
+            "name": "procesoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Origenes/get-procesos-importacion-prestadores-a-origenes": {
+      "get": {
+        "tags": [
+          "Origenes"
+        ],
+        "parameters": [
+          {
+            "name": "origenId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Origenes/anular-proceso-importacion-prestadores-a-origenes/{procId}": {
+      "delete": {
+        "tags": [
+          "Origenes"
+        ],
+        "parameters": [
+          {
+            "name": "procId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Origenes/get-proceso-prestadores-a-origenes/{procesoId}": {
+      "get": {
+        "tags": [
+          "Origenes"
+        ],
+        "parameters": [
+          {
+            "name": "procesoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Origenes/save-proceso-importacion-prestadores-a-origenes": {
+      "post": {
+        "tags": [
+          "Origenes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportacionPrestadoresAOrigenesDTO"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportacionPrestadoresAOrigenesDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportacionPrestadoresAOrigenesDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportacionPrestadoresAOrigenesDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Prestadores/cartilla": {
+      "post": {
+        "tags": [
+          "Prestadores"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParamsCartillaDTO"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParamsCartillaDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParamsCartillaDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParamsCartillaDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Sectores/Iniciales": {
+      "get": {
+        "tags": [
+          "Sectores"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Status": {
+      "get": {
+        "tags": [
+          "Status"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Status/DateTime": {
+      "get": {
+        "tags": [
+          "Status"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/TablasExcep/ListarTiposTabExcep": {
+      "get": {
+        "tags": [
+          "TablasExcep"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/TablasExcep/TablaExcepResumen": {
+      "get": {
+        "tags": [
+          "TablasExcep"
+        ],
+        "parameters": [
+          {
+            "name": "tabid",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "vigencia",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/TablasExcep/ListarTablaExcepDetalle": {
+      "post": {
+        "tags": [
+          "TablasExcep"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/TablaExcepConsultaDetalleParamsDTO"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TablaExcepConsultaDetalleParamsDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TablaExcepConsultaDetalleParamsDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/TablaExcepConsultaDetalleParamsDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/TablasExcep/EliminarTablaExcep": {
+      "post": {
+        "tags": [
+          "TablasExcep"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/TablaExcepEliminarParamsDTO"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TablaExcepEliminarParamsDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TablaExcepEliminarParamsDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/TablaExcepEliminarParamsDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/TablasExcep/GuardarTablaExcep": {
+      "post": {
+        "tags": [
+          "TablasExcep"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/TablaExcepGuardarParamDTO"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TablaExcepGuardarParamDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TablaExcepGuardarParamDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/TablaExcepGuardarParamDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/TablasExcep/guardar-tipo-tabla-excep": {
+      "post": {
+        "tags": [
+          "TablasExcep"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParamsTipoTabExcepDTO"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParamsTipoTabExcepDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParamsTipoTabExcepDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParamsTipoTabExcepDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/MotivosByQuery": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "param",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/CoberturasEspeciales": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/EstadosBenef": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/MotivosBajaByTipoBaja/{tipoBaja}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "tipoBaja",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/TiposValoresModuloProveedores": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/TiposValoresInProveedores": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/FindProveedores": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/FindAgentesFacturacion": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/FetchProcesosLiquidacion": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/ConceptosDesregulacion": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/EstadosProcesosDesregulacion": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/TipoValoresRetenciones/{formatoImpId}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "formatoImpId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/TipoComprobantesOrdenesPago/{formatoImpId}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "formatoImpId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/FormatoImpresionVariables/{tipoImpCompWebId}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "tipoImpCompWebId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/FormatoImpresionTipo/{modulo}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "modulo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/TiposMovMotivos": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/TiposCoberturas": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/TipoCoberturaDocEstado": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/AfiliadosBenIdNombre": {
+      "post": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParamsTaxonomyDTO"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParamsTaxonomyDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParamsTaxonomyDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParamsTaxonomyDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/TipoIva": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/TiposComprobantesOP": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/ProcesosEnviosEstandar/{modulo}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "modulo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/VariablesEnviosEstandar/{modulo}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "modulo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/TiposMovMotivosBaja": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/TiposProveedores": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/TipoAuto": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/Grupos/{agrupraId}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "agrupraId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/ObtenerNomenclador/{tipoNomId}/{NomCod}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "tipoNomId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "NomCod",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/ListarNomenclador/{tipoNomId}/{Buscar}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "tipoNomId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Buscar",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/CategoriasSindicales": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/ConceptosAdicionales": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/TablasFacturacion": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "param",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/FormatoImpresionConvenio/{formatoImpId}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "formatoImpId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/ConveniosConFormatoImpresion": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/CategoriasAfiliacion": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/VendedoresAfiXUsu": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/UnidadesAranceles": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/TiposProcesosFormatos/{tProId}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "tProId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/ParentescosByPlan/{planId}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "planId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/ConveniosSoliAfiByVigencia/{fecha}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "fecha",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/Agrupaciones": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/EstructurasByAgruId/{agruId}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "agruId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/AgrupacionGeografica": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/AgrupacionEdad": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/GruposByAgrupaciones/{agrupacionId}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "agrupacionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/OrigenesByGrupo": {
+      "post": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "text/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/PlanesByConvenios": {
+      "post": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "vigencia",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "text/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/WebSiteOptionsByParent/{parentOptionCode}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "parentOptionCode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/GetConveniosSinPadron": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/GetMonedas/{paramToFilter}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "paramToFilter",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/GetGeneros": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/GetAllTipoComprobantes/{entFacId}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "entFacId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/GetTipoComprobantesFacturaContado/{entFacId}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "entFacId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/GetTipoComprobantesNotaCreditoProveedores/{entFacId}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "entFacId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/GetAllTipoComprobantesFacturacionOS/{entFacId}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "entFacId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/AgrupacionesPracticas": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/GruposByAgrupacionesPractica/{agrupacionPracticaId}": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "agrupacionPracticaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/GetVariablesComerciales": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/NomencladoresFarmacia": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/NomencladoresSinFarmacia": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/mProcedimientos": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/mTiposExp": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/TiposDoc": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/TiposPrestadores": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "farmacias",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/especialidadesPrestadores": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/localidades": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "nombre",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/barrios": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "nombre",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/EntidadesFinancieras": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/FormasDePago": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/Convenios": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/Planes": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/Parentescos": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/EmpresasEmpleadores": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "parameters": [
+          {
+            "name": "cuit",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/Vendedores": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/EstadosCiviles": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/Nacionalidades": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/DependenciasBenef": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Taxonomy/TiposBenef": {
+      "get": {
+        "tags": [
+          "Taxonomy"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ValidacionSistema/log-eliminaciones": {
+      "get": {
+        "tags": [
+          "ValidacionSistema"
+        ],
+        "parameters": [
+          {
+            "name": "modulo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AgentesPagoProcesoDTO": {
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "nullable": true
+          },
+          "codigoInt": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nombre": {
+            "type": "string",
+            "nullable": true
+          },
+          "localidad": {
+            "type": "string",
+            "nullable": true
+          },
+          "locId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "codigoProveedor": {
+            "type": "string",
+            "nullable": true
+          },
+          "provId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "errores": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ConceptosOriPreDTO": {
+        "type": "object",
+        "properties": {
+          "especialista": {
+            "type": "boolean"
+          },
+          "anestesista": {
+            "type": "boolean"
+          },
+          "ayudantes": {
+            "type": "boolean"
+          },
+          "gastos": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ConsultaOrigenesFiltersDTO": {
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nombre": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipoPrestadorId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FiltrosArancelesxPlanDTO": {
+        "type": "object",
+        "properties": {
+          "periodo": {
+            "type": "string",
+            "nullable": true
+          },
+          "osIds": {
+            "type": "string",
+            "nullable": true
+          },
+          "planIds": {
+            "type": "string",
+            "nullable": true
+          },
+          "parIds": {
+            "type": "string",
+            "nullable": true
+          },
+          "categIds": {
+            "type": "string",
+            "nullable": true
+          },
+          "conPlan": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "incluirSinCobertura": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ImportacionAgentesPagoDTO": {
+        "type": "object",
+        "properties": {
+          "datosProceso": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentesPagoProcesoDTO"
+            },
+            "nullable": true
+          },
+          "nombreArchivo": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ImportacionOrigenesDTO": {
+        "type": "object",
+        "properties": {
+          "datosProceso": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrigenesProcesoDTO"
+            },
+            "nullable": true
+          },
+          "nombreArchivo": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ImportacionPrestadoresAOrigenesDTO": {
+        "type": "object",
+        "properties": {
+          "origenId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "datosProceso": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PrestadoresAOrigenesProcesoDTO"
+            },
+            "nullable": true
+          },
+          "nombreArchivo": {
+            "type": "string",
+            "nullable": true
+          },
+          "conveniosIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          },
+          "planesIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          },
+          "conceptos": {
+            "$ref": "#/components/schemas/ConceptosOriPreDTO"
+          },
+          "vigenciaDesde": {
+            "type": "string",
+            "nullable": true
+          },
+          "vigenciaHasta": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "OcultosVisiblesTodosEnum": {
+        "enum": [
+          1,
+          2,
+          -1
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "OrigenesProcesoDTO": {
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "nullable": true
+          },
+          "codigoInt": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nombre": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipoPrestador": {
+            "type": "string",
+            "nullable": true
+          },
+          "tpId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "domicilio": {
+            "type": "string",
+            "nullable": true
+          },
+          "localidad": {
+            "type": "string",
+            "nullable": true
+          },
+          "locId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "barrio": {
+            "type": "string",
+            "nullable": true
+          },
+          "barrioId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "cuit": {
+            "type": "string",
+            "nullable": true
+          },
+          "condicionIva": {
+            "type": "string",
+            "nullable": true
+          },
+          "condicionIvaId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "telefono": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "rnp": {
+            "type": "string",
+            "nullable": true
+          },
+          "observaciones": {
+            "type": "string",
+            "nullable": true
+          },
+          "cobraCoseguro": {
+            "type": "boolean"
+          },
+          "esOrigenReintegro": {
+            "type": "boolean"
+          },
+          "ocultarEnCartilla": {
+            "type": "boolean"
+          },
+          "nombreCartilla": {
+            "type": "string",
+            "nullable": true
+          },
+          "generarCompCose": {
+            "type": "boolean"
+          },
+          "permiteDescontarCoseguroEnLiquidaciones": {
+            "type": "boolean"
+          },
+          "codigoProveedor": {
+            "type": "string",
+            "nullable": true
+          },
+          "provId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nombreProveedor": {
+            "type": "string",
+            "nullable": true
+          },
+          "errores": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ParamsCartillaDTO": {
+        "type": "object",
+        "properties": {
+          "preId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nombrePrestador": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipoPrestador": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "oriId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nombreOrigen": {
+            "type": "string",
+            "nullable": true
+          },
+          "osId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "planId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "espId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "locId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mostrarOcultos": {
+            "$ref": "#/components/schemas/OcultosVisiblesTodosEnum"
+          },
+          "farmacias": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ParamsTaxonomyDTO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "value": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ParamsTipoTabExcepDTO": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "nullable": true
+          },
+          "tabIdHereda": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PrestadoresAOrigenesProcesoDTO": {
+        "type": "object",
+        "properties": {
+          "codigoOrigen": {
+            "type": "string",
+            "nullable": true
+          },
+          "nombreOrigen": {
+            "type": "string",
+            "nullable": true
+          },
+          "prestadorId": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipoPrestador": {
+            "type": "string",
+            "nullable": true
+          },
+          "matricula": {
+            "type": "string",
+            "nullable": true
+          },
+          "codigoAgente": {
+            "type": "string",
+            "nullable": true
+          },
+          "nombreAgente": {
+            "type": "string",
+            "nullable": true
+          },
+          "errores": {
+            "type": "string",
+            "nullable": true
+          },
+          "prestador": {
+            "type": "string",
+            "nullable": true
+          },
+          "concepto": {
+            "type": "string",
+            "nullable": true
+          },
+          "origen": {
+            "type": "string",
+            "nullable": true
+          },
+          "agente": {
+            "type": "string",
+            "nullable": true
+          },
+          "convenio": {
+            "type": "string",
+            "nullable": true
+          },
+          "plan": {
+            "type": "string",
+            "nullable": true
+          },
+          "vigenciaDesde": {
+            "type": "string",
+            "nullable": true
+          },
+          "vigenciaHasta": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SaveAfiliadoDTO": {
+        "type": "object",
+        "properties": {
+          "benId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fechaAlta": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "benGrId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "afiliadoId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "agteCuenta": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "tipoBenefId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "dependenciaId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "convenioId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "planId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "subConvenio": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nroAfi": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipoDoc": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dni": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "legajo": {
+            "type": "string",
+            "nullable": true
+          },
+          "apellido": {
+            "type": "string",
+            "nullable": true
+          },
+          "nombre": {
+            "type": "string",
+            "nullable": true
+          },
+          "parId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cuil": {
+            "type": "string",
+            "nullable": true
+          },
+          "fechaNac": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "vtoCredencial": {
+            "type": "string",
+            "nullable": true
+          },
+          "sexo": {
+            "type": "string",
+            "nullable": true
+          },
+          "genero": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nacId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "estCivilId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "domicilios": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SaveDomicilioAfiliadoDTO"
+            },
+            "nullable": true
+          },
+          "observaciones": {
+            "type": "string",
+            "nullable": true
+          },
+          "cobrador": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "incapacidad": {
+            "type": "boolean"
+          },
+          "venAfiId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "provId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "idAfiliado": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "modificarAgente": {
+            "type": "boolean"
+          },
+          "modificarDomicilios": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SaveAgenteCuenta": {
+        "type": "object",
+        "properties": {
+          "agenteId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nombre": {
+            "type": "string",
+            "nullable": true
+          },
+          "ivaId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tipoAgenteId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cuit": {
+            "type": "string",
+            "nullable": true
+          },
+          "agenteIngbru": {
+            "type": "string",
+            "nullable": true
+          },
+          "calle": {
+            "type": "string",
+            "nullable": true
+          },
+          "numero": {
+            "type": "string",
+            "nullable": true
+          },
+          "piso": {
+            "type": "string",
+            "nullable": true
+          },
+          "depto": {
+            "type": "string",
+            "nullable": true
+          },
+          "telefono": {
+            "type": "string",
+            "nullable": true
+          },
+          "agenteFax": {
+            "type": "string",
+            "nullable": true
+          },
+          "barrioId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "localidadId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "formaPagoId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "vendedorId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "sucPagoId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "plano": {
+            "type": "string",
+            "nullable": true
+          },
+          "codPostal": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "importId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "tdId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "documento": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "agenteObs": {
+            "type": "string",
+            "nullable": true
+          },
+          "zonId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "noBonificaOs": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "condIbId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "concIbId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "agenteCpa": {
+            "type": "string",
+            "nullable": true
+          },
+          "agenteNroInt": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "jurIbId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "agenteCelular": {
+            "type": "string",
+            "nullable": true
+          },
+          "benGrId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "fechaAlta": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "entFinId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "cbu": {
+            "type": "string",
+            "nullable": true
+          },
+          "numeroCuenta": {
+            "type": "string",
+            "nullable": true
+          },
+          "mesVencimiento": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "añoVencimiento": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "periodoDesdeAgente": {
+            "type": "string",
+            "nullable": true
+          },
+          "periodoHastaAgente": {
+            "type": "string",
+            "nullable": true
+          },
+          "movFPagoId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "movFPDesde": {
+            "type": "string",
+            "nullable": true
+          },
+          "movFPHasta": {
+            "type": "string",
+            "nullable": true
+          },
+          "benefAgectaId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "fromAfiliado": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SaveCompExpedienteConceptoDTO": {
+        "type": "object",
+        "properties": {
+          "expCompId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "conceptoNombre": {
+            "type": "string",
+            "nullable": true
+          },
+          "ivaId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "neto": {
+            "type": "number",
+            "format": "double"
+          },
+          "iva": {
+            "type": "number",
+            "format": "double"
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          },
+          "ivaPorc": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SaveCompExpedienteParamsDTO": {
+        "type": "object",
+        "properties": {
+          "expCompId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "expId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tCompId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "letra": {
+            "type": "string",
+            "nullable": true
+          },
+          "suc": {
+            "type": "string",
+            "nullable": true
+          },
+          "numeroComp": {
+            "type": "string",
+            "nullable": true
+          },
+          "fechaComp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fechaVto": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "cuit": {
+            "type": "string",
+            "nullable": true
+          },
+          "neto": {
+            "type": "number",
+            "format": "double"
+          },
+          "iva": {
+            "type": "number",
+            "format": "double"
+          },
+          "percepcionIva": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "percepcionIB": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "impuestosInternos": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "otrosConceptos": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          },
+          "caE_COMP": {
+            "type": "string",
+            "nullable": true
+          },
+          "caE_FechaVen": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "tEmision": {
+            "type": "string",
+            "nullable": true
+          },
+          "conceptosComp": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SaveCompExpedienteConceptoDTO"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SaveDomicilioAfiliadoDTO": {
+        "type": "object",
+        "properties": {
+          "calle": {
+            "type": "string",
+            "nullable": true
+          },
+          "numero": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "piso": {
+            "type": "string",
+            "nullable": true
+          },
+          "depto": {
+            "type": "string",
+            "nullable": true
+          },
+          "codigoPostal": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "barrioId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "localidadId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "observaciones": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipoRadId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "telCelular": {
+            "type": "string",
+            "nullable": true
+          },
+          "telParticular": {
+            "type": "string",
+            "nullable": true
+          },
+          "brCpa": {
+            "type": "string",
+            "nullable": true
+          },
+          "brCpca": {
+            "type": "string",
+            "nullable": true
+          },
+          "brFecha": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "brObs": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SaveEmpresasDTO": {
+        "type": "object",
+        "properties": {
+          "empId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "locId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "empNombre": {
+            "type": "string",
+            "nullable": true
+          },
+          "responsable": {
+            "type": "string",
+            "nullable": true
+          },
+          "cuit": {
+            "type": "string",
+            "nullable": true
+          },
+          "direccion": {
+            "type": "string",
+            "nullable": true
+          },
+          "telefono": {
+            "type": "string",
+            "nullable": true
+          },
+          "observacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "codPostal": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "noValidarCorreDDJJ": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "ramaId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SaveExpedienteParamsDTO": {
+        "type": "object",
+        "properties": {
+          "benId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "oriId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "provId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "mTipoExpId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "observaciones": {
+            "type": "string",
+            "nullable": true
+          },
+          "periodo": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SaveOrigenDTO": {
+        "type": "object",
+        "properties": {
+          "isNew": {
+            "type": "boolean"
+          },
+          "oriId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nombre": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipoOrigenId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nombreCartilla": {
+            "type": "string",
+            "nullable": true
+          },
+          "ocultarEnCartilla": {
+            "type": "boolean"
+          },
+          "cobrarCoseguro": {
+            "type": "boolean"
+          },
+          "esOrigenReintegro": {
+            "type": "boolean"
+          },
+          "domicilio": {
+            "type": "string",
+            "nullable": true
+          },
+          "barrioId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "localidadId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "telefono": {
+            "type": "string",
+            "nullable": true
+          },
+          "condicionIvaId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "rnp": {
+            "type": "string",
+            "nullable": true
+          },
+          "cuit": {
+            "type": "string",
+            "nullable": true
+          },
+          "observaciones": {
+            "type": "string",
+            "nullable": true
+          },
+          "provId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "codigo": {
+            "type": "string",
+            "nullable": true
+          },
+          "generarCompCose": {
+            "type": "boolean"
+          },
+          "permiteDescontarCoseguroEnLiquidaciones": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "TablaExcepConsultaDetalleParamsDTO": {
+        "type": "object",
+        "properties": {
+          "tabid": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nomid": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "ta_id": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "TablaExcepEliminarParamsDTO": {
+        "type": "object",
+        "properties": {
+          "tabid": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nomid": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cod_desde": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cod_hasta": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "vigencia": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ta_id": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "TablaExcepGuardarParamDTO": {
+        "type": "object",
+        "properties": {
+          "tabid": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nomid": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cod_desde": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cod_hasta": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "vigencia": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ta_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nomid_old": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cod_desde_old": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cod_hasta_old": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "vigencia_old": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

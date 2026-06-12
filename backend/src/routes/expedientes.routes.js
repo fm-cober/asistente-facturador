@@ -9,6 +9,7 @@ router.get("/proveedores", controller.findProveedores);
 router.get("/tipos-expedientes", controller.getTiposExpedientes);
 router.get("/tipos-comprobantes", controller.getTiposComprobantes);
 router.get("/tipos-alicuotas", controller.getTiposAlicuotas);
+router.get("/mis-expedientes", controller.listExpedientesByPrestador);
 
 router.post("/buscar-prestador", controller.findPrestadorByCuil);
 router.post("/crear-expediente", controller.createExpedienteConProvId);

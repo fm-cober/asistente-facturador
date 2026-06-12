@@ -12,14 +12,63 @@ async function getTiposExpedientes() {
   return data;
 }
 
-async function createExpedienteConProvId({ provId, oriId, mTipoExpId, observaciones, periodo }) {
+// Mapa de mTipoExpId → sectorId (refleja la configuración interna de Gecros)
+const TIPO_EXP_SECTOR_MAP = {
+  1:  1,  // Reintegros → Reintegros
+  3:  3,  // Reintegros Bristol → Reintegros Bristol
+  4:  8,  // Prestaciones Médicas Cobensil → Prestador
+  5:  8,  // Prestaciones Medicas Bristol → Prestador
+  6:  2,  // Proveedores Cobensil → Proveedores
+  7:  2,  // Proveedores Bristol → Proveedores
+  8:  8,  // Proveedores Healthnes → Prestador
+  10: 10, // Declaracion Jurada → Archivo
+  11: 8,  // Prestaciones Medicas Genesen → Prestador
+  12: 8,  // Prestaciones Medicas Medicals → Prestador
+  13: 8,  // Prestaciones Medicas Programa de Salud → Prestador
+};
+
+// Tipos de expediente que cargan sobre Origen del Prestador → deben informar OriId
+const TIPOS_PRESTACION_MEDICA = new Set([4, 5, 8, 11, 12, 13]);
+// Tipos de expediente que cargan sobre Proveedor → deben informar ProvId
+const TIPOS_PROVEEDOR = new Set([6, 7]);
+
+async function createExpedienteConProvId({ provId, oriId, mTipoExpId, tCompId, observaciones, periodo }) {
+  const sectorId = TIPO_EXP_SECTOR_MAP[mTipoExpId] ?? null;
+
+  // Determinar qué campo usar según el tipo de expediente
+  let resolvedOriId = null;
+  let resolvedProvId = null;
+
+  if (TIPOS_PRESTACION_MEDICA.has(mTipoExpId)) {
+    if (!oriId) {
+      throw Object.assign(
+        new Error("Este tipo de expediente (Prestación Médica) requiere OriId, pero no fue proporcionado."),
+        { status: 400 }
+      );
+    }
+    resolvedOriId = oriId;
+  } else if (TIPOS_PROVEEDOR.has(mTipoExpId)) {
+    if (!provId) {
+      throw Object.assign(
+        new Error("Este tipo de expediente (Proveedor) requiere ProvId, pero no fue proporcionado."),
+        { status: 400 }
+      );
+    }
+    resolvedProvId = provId;
+  } else {
+    // Otros tipos (Reintegros, Declaración Jurada, etc.)
+    resolvedOriId = oriId || null;
+    resolvedProvId = oriId ? null : (provId || null);
+  }
+
   const payload = {
     benId: null,
-    oriId: oriId || null,
-    provId: oriId ? null : provId,
+    oriId: resolvedOriId,
+    provId: resolvedProvId,
     mTipoExpId,
+    sectorId,
     observaciones: observaciones ?? "",
-    periodo,
+    periodo: periodo ? periodo.replace("-", "") : periodo,
   };
 
   const { data } = await apiClient.post("/api/Expedientes", payload);
@@ -39,6 +88,8 @@ async function createExpedienteConProvId({ provId, oriId, mTipoExpId, observacio
     console.error("No se pudo obtener expedienteNro:", e.message);
   }
 
+  console.log(`[Expediente creado] expId: ${expId} | expedienteNro: ${expedienteNro} | mTipoExpId: ${mTipoExpId} | tCompId: ${tCompId ?? "?"}`);
+
   return { expId, expedienteNro };
 }
 
@@ -50,6 +101,34 @@ async function getExpedienteNro(expId) {
   const found = expedientes.find((e) => e.expId === expId);
   if (!found) return null;
   return found.expedienteNro;
+}
+
+async function listExpedientesByPrestador({ provId, oriId }) {
+  if (!provId && !oriId) {
+    throw Object.assign(new Error("Debe proporcionar provId u oriId"), { status: 400 });
+  }
+
+  const params = {
+    BenId: 0,
+    ...(oriId ? { OriId: oriId } : { ProvId: provId }),
+  };
+
+  const { data } = await apiClient.get("/api/Expedientes", { params });
+  const expedientes = Array.isArray(data) ? data : (data?.data || []);
+
+  return expedientes
+    .map((exp) => ({
+      expId: Number(exp.expId) || 0,
+      expedienteNro: exp.expedienteNro ?? null,
+      tipoExp: exp.tipoExp ?? "",
+      sectorNom: exp.sectorNom ?? "",
+      sectorId: exp.sectorId ?? null,
+      observaciones: exp.observaciones ?? null,
+      puedeEliminar: Boolean(exp.puedeEliminar),
+      fechaIngreso: exp.fechaIngreso ?? null,
+      adjuntos: Array.isArray(exp.adjuntos) ? exp.adjuntos : [],
+    }))
+    .sort((a, b) => b.expId - a.expId);
 }
 
 async function getTiposComprobantes() {
@@ -67,6 +146,10 @@ async function saveComprobanteExpediente(payload) {
     "/api/Expedientes/SaveComprobanteExpediente",
     payload
   );
+  const comprobanteId = (typeof data === "object" && data !== null)
+    ? (data.mCompId ?? data.compId ?? data.id ?? JSON.stringify(data))
+    : data;
+  console.log(`[Comprobante guardado] expId: ${payload.mExpId ?? payload.expId ?? "?"} | tCompId: ${payload.tCompId ?? "?"} | comprobanteId: ${comprobanteId}`);
   return data;
 }
 
@@ -87,8 +170,11 @@ async function findPrestadorByCuil({ cuil, nombreCompleto }) {
     throw Object.assign(new Error("Debe proporcionar CUIL o nombre"), { status: 400 });
   }
 
+  // Normalizar CUIL: eliminar guiones y espacios (acepta 20-12345678-9 o 20123456789)
+  const cuilNormalizado = cuil ? cuil.replace(/[-\s]/g, "") : cuil;
+
   // 1. Buscar por nombre en el catálogo de proveedores
-  const searchTerm = nombreCompleto || cuil;
+  const searchTerm = nombreCompleto || cuilNormalizado;
   const { data: provResults } = await apiClient.get("/api/Taxonomy/FindProveedores", {
     params: { search: searchTerm },
   });
@@ -101,13 +187,15 @@ async function findPrestadorByCuil({ cuil, nombreCompleto }) {
   // 2. Buscar oriId filtrando por CUIL exacto en Origenes
   let oriId = null;
   let origenMatch = null;
-  if (cuil) {
+  if (cuilNormalizado) {
     try {
       const { data: allOrig } = await apiClient.get("/api/Origenes/OrigenesByCuitOrNombre", {
-        params: { search: cuil },
+        params: { search: cuilNormalizado },
       });
       const origenes = Array.isArray(allOrig) ? allOrig : (allOrig?.data || []);
-      const exactOri = origenes.find(o => o.cuit === cuil);
+      const exactOri = origenes.find(o =>
+        (o.cuit ?? "").replace(/[-\s]/g, "") === cuilNormalizado
+      );
       if (exactOri) {
         oriId = exactOri.oriId;
         origenMatch = exactOri;
@@ -121,7 +209,7 @@ async function findPrestadorByCuil({ cuil, nombreCompleto }) {
     return {
       provId: Number(p.value2) || p.id,
       nombre: p.value1 || p.nombre || nombreCompleto,
-      cuil: cuil || null,
+      cuil: cuilNormalizado || null,
       oriId,
     };
   }
@@ -138,7 +226,7 @@ async function findPrestadorByCuil({ cuil, nombreCompleto }) {
       return {
         provId: Number(p.value2) || p.id,
         nombre: p.value1 || p.nombre || nombreCompleto,
-        cuil: cuil || null,
+        cuil: cuilNormalizado || null,
         oriId,
       };
     }
@@ -154,7 +242,7 @@ async function findPrestadorByCuil({ cuil, nombreCompleto }) {
       return {
         provId: Number(match.value2) || match.id,
         nombre: match.value1 || match.nombre || nombreCompleto,
-        cuil: cuil || null,
+        cuil: cuilNormalizado || null,
         oriId,
       };
     }
@@ -193,6 +281,7 @@ module.exports = {
   findPrestadorByCuil,
   getTiposExpedientes,
   createExpedienteConProvId,
+  listExpedientesByPrestador,
   deleteExpediente,
   getTiposComprobantes,
   getTiposAlicuotas,
